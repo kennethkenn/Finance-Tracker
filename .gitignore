@@ -1,0 +1,10 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+client/.vite/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+/package-lock.json
