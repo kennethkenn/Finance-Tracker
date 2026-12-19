@@ -3,6 +3,8 @@ client/node_modules/
 server/node_modules/
 client/.vite/
 dist/
+coverage/
+*.log
 .env
 .env.*
 !.env.example

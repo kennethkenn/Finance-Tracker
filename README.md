@@ -2,8 +2,12 @@
 
 Modern personal finance dashboard for visualizing income, budgets, recurring commitments, and spending health. Built as a full-stack starter with a React UI, Express API, and PostgreSQL schema.
 
-## Screenshot
-![Dashboard preview](screenshots/dashboard1.png)
+## Preview
+![Finance Tracker dashboard preview](screenshots/preview.png)
+
+## Screenshots
+![Dashboard](screenshots/dashboard1.png)
+![Budgets and goals](screenshots/dashboard2.png)
 
 ## Highlights
 - Interactive dashboard with live KPIs and charts
