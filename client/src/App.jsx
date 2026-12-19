@@ -16,6 +16,22 @@ const formatCurrency = (value) =>
     maximumFractionDigits: 0
   }).format(value);
 
+const formatDate = (value) => {
+  if (!value) {
+    return "";
+  }
+  const [year, month, day] = String(value).slice(0, 10).split("-").map(Number);
+  if (!year || !month || !day) {
+    return value;
+  }
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+};
+
 const toNumber = (value) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : 0;
@@ -563,10 +579,9 @@ export default function App() {
       <header className="hero">
         <div>
           <p className="eyebrow">Personal Finance Tracker</p>
-          <h1>Make every dollar tell a clear story.</h1>
+          <h1>Monthly finance overview</h1>
           <p className="lede">
-            Monitor income streams, lock in budgets, and track recurring commitments
-            in a dashboard built for real financial momentum.
+            Track income, budgets, recurring bills and savings goals for the selected month.
           </p>
           {status.error && <p className="status">{status.error}</p>}
           {status.loading && <p className="status">Loading live data...</p>}
@@ -603,9 +618,35 @@ export default function App() {
         <article className="card">
           <h3>Financial Health</h3>
           <div className="health">
-            <div className="health-ring">
-              <span>{healthScore}</span>
-            </div>
+            <svg
+              className="health-ring"
+              viewBox="0 0 56 56"
+              role="img"
+              aria-label={`Financial health score ${healthScore} of 100`}
+            >
+              <circle cx="28" cy="28" r="23" fill="none" stroke="#e9ecef" strokeWidth="5" />
+              <circle
+                cx="28"
+                cy="28"
+                r="23"
+                fill="none"
+                stroke="#0d6efd"
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeDasharray={`${(Math.max(0, healthScore) / 100) * 144.5} 144.5`}
+                transform="rotate(-90 28 28)"
+              />
+              <text
+                x="28"
+                y="31.5"
+                textAnchor="middle"
+                fontSize="12"
+                fontWeight="600"
+                fill="#212529"
+              >
+                {healthScore}
+              </text>
+            </svg>
             <div>
               <p className="muted">Savings rate</p>
               <p className="metric">{Math.round(totals.savingsRate * 100)}%</p>
@@ -626,29 +667,34 @@ export default function App() {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={weeklyExpenses} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="weeklyFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#0f766e" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="#0f766e" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="4 6" stroke="#e8e6e2" />
-                  <XAxis dataKey="week" tickLine={false} axisLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e9ecef" vertical={false} />
+                  <XAxis dataKey="week" tickLine={false} axisLine={{ stroke: "#dee2e6" }} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
-                    tickFormatter={(value) => `$${Math.round(value / 1000)}k`}
+                    tickFormatter={(value) =>
+                      value >= 1000
+                        ? `$${(value / 1000).toFixed(value % 1000 === 0 ? 0 : 1)}k`
+                        : `$${Math.round(value)}`
+                    }
                   />
                   <Tooltip
                     formatter={(value) => formatCurrency(toNumber(value))}
-                    labelStyle={{ fontWeight: 600 }}
+                    contentStyle={{
+                      borderRadius: 6,
+                      border: "1px solid #dee2e6",
+                      boxShadow: "0 1px 2px rgba(33,37,41,0.06)",
+                      fontSize: 12.5
+                    }}
+                    labelStyle={{ fontWeight: 600, color: "#212529" }}
                   />
                   <Area
                     type="monotone"
                     dataKey="amount"
-                    stroke="#0f766e"
+                    stroke="#0d6efd"
                     strokeWidth={2}
-                    fill="url(#weeklyFill)"
+                    fill="#0d6efd"
+                    fillOpacity={0.12}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -815,7 +861,7 @@ export default function App() {
             {transactions.map((item) => (
               <div key={item.id} className="table-row">
                 <span>{item.label}</span>
-                <span>{item.date}</span>
+                <span>{formatDate(item.date)}</span>
                 <span className={toNumber(item.amount) < 0 ? "neg" : "pos"}>
                   {formatCurrency(toNumber(item.amount))}
                 </span>

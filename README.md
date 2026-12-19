@@ -1,13 +1,13 @@
 # Personal Finance Tracker
 
-Modern personal finance dashboard for visualizing income, budgets, recurring commitments, and spending health. Built as a full-stack starter with a React UI, Express API, and PostgreSQL schema.
+Personal finance dashboard for visualizing income, budgets, recurring commitments, and spending health. Built as a full-stack starter with a React UI, Express API, and PostgreSQL schema.
 
 ## Preview
 ![Finance Tracker dashboard preview](screenshots/preview.png)
 
 ## Screenshots
 ![Dashboard](screenshots/dashboard1.png)
-![Budgets and goals](screenshots/dashboard2.png)
+![Budgets, recurring transactions, income streams and recent activity](screenshots/dashboard2.png)
 
 ## Highlights
 - Interactive dashboard with live KPIs and charts
@@ -80,7 +80,7 @@ Modern personal finance dashboard for visualizing income, budgets, recurring com
 
 ## Database Scripts
 - `npm run db:init` runs the schema only
-- `npm run db:seed` runs schema + seed data
+- `npm run db:seed` runs schema + seed data (February 2026 is the default month, January 2026 is included for comparison)
 
 ## Roadmap
 - Category management (CRUD)

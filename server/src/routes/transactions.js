@@ -13,7 +13,7 @@ router.get("/", async (req, res) => {
         t.type,
         t.category_id,
         t.account_id,
-        t.occurred_on AS date
+        to_char(t.occurred_on, 'YYYY-MM-DD') AS date
       FROM transactions t
       ORDER BY t.occurred_on DESC
       LIMIT 25`
@@ -37,7 +37,7 @@ router.post("/", async (req, res) => {
     const result = await pool.query(
       `INSERT INTO transactions (label, amount, type, category_id, account_id, occurred_on)
        VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING id, label, amount, type, occurred_on AS date`,
+       RETURNING id, label, amount, type, to_char(occurred_on, 'YYYY-MM-DD') AS date`,
       [label, amount, type, categoryId || null, accountId || null, date]
     );
 
@@ -66,7 +66,7 @@ router.put("/:id", async (req, res) => {
            account_id = $5,
            occurred_on = $6
        WHERE id = $7
-       RETURNING id, label, amount, type, occurred_on AS date`,
+       RETURNING id, label, amount, type, to_char(occurred_on, 'YYYY-MM-DD') AS date`,
       [label, amount, type, categoryId || null, accountId || null, date, id]
     );
 
